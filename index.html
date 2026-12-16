@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KulinerTrack — Radar Harga Pangan &amp; Simulasi Modal UMKM Kuliner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Sticky Top Brand Bar -->
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="8" fill="#D95338" />
+            <path d="M7 18.5L11.5 13.5L15 16L21 9.5" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="21" cy="9.5" r="2.2" fill="#FBBF24" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Kuliner<span class="brand-year">Track</span></span>
+          <span class="brand-sub">Radar Harga Pangan &amp; Simulasi Modal UMKM</span>
+        </div>
+      </div>
+
+      <button type="button" class="team-pill" id="btnOpenTeamModal" title="Klik untuk ubah nama tim & anggota">
+        <span class="team-dot"></span>
+        <span id="navTeamLabel">ByteSisters • Universitas YARSI</span>
+        <span class="team-edit-tag">Edit Tim</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="pill-badge">AI &amp; Coding Dashboard Challenge 2026 • Subtema Ekonomi &amp; UMKM</div>
+        <h1>Bantu UMKM Kuliner Tahu Kapan Belanja Hemat &amp; Jaga Modal Saat Harga Naik</h1>
+        <p class="subtitle">
+          <strong>KulinerTrack</strong> mengubah 2.940 data resmi harga pangan pasar tradisional Bank Indonesia (Januari–Desember 2026) menjadi panduan praktis untuk menentukan jadwal stok bahan baku dan menghitung tambahan modal per porsi.
+        </p>
+        <div class="hero-highlights">
+          <div class="mini-stat">
+            <strong>34 Provinsi</strong>
+            <span>+ Rata-Rata Nasional</span>
+          </div>
+          <div class="mini-stat">
+            <strong>7 Bahan Utama</strong>
+            <span>Dapur &amp; Warung Makan</span>
+          </div>
+          <div class="mini-stat">
+            <strong>12 Bulan (2026)</strong>
+            <span>Kalender Belanja Pintar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-story-card">
+        <div class="story-header">
+          <span class="story-icon">💡</span>
+          <div>
+            <strong>Kenapa KulinerTrack Dibuat?</strong>
+            <small>Latar Belakang &amp; Tujuan Analisis</small>
+          </div>
+        </div>
+        <p>
+          Pelaku usaha kuliner (warung makan, ayam geprek, katering, kedai minuman) sering kaget saat harga bahan masak—terutama <strong>cabai dan bawang</strong>—melonjak drastis di bulan tertentu. Tanpa patokan data, modal belanja membengkak dan untung per porsi menipis.
+        </p>
+        <ul class="story-checklist">
+          <li>Mendeteksi bahan dapur mana yang paling ekstrem lonjakan harganya.</li>
+          <li>Menunjukkan bulan termurah (waktu ideal nyetok) vs bulan termahal.</li>
+          <li>Menghitung simulasi tambahan modal sesuai jenis usaha UMKM.</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter & Quick Region Chips -->
+    <section class="card filter-panel">
+      <div class="filter-top">
+        <div>
+          <h2>🎛️ Eksplorasi Wilayah &amp; Bahan Dapur</h2>
+          <p>Pilih wilayah atau klik tombol cepat di samping—seluruh grafik, kalender, dan simulasi langsung berubah otomatis.</p>
+        </div>
+        <div class="quick-chips" aria-label="Pilihan cepat wilayah">
+          <button type="button" class="chip-btn active" data-prov="Semua Provinsi">🇮🇩 Nasional</button>
+          <button type="button" class="chip-btn" data-prov="DKI Jakarta">🏙️ DKI Jakarta</button>
+          <button type="button" class="chip-btn" data-prov="Jawa Timur">🌾 Termurah: Jatim</button>
+          <button type="button" class="chip-btn" data-prov="Papua">⛰️ Termahal: Papua</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="field">
+          <label for="selectProvinsi">Pilih Provinsi / Wilayah</label>
+          <select id="selectProvinsi"></select>
+        </div>
+        <div class="field">
+          <label for="selectKomoditas">Pilih Bahan Baku Utama</label>
+          <select id="selectKomoditas"></select>
+        </div>
+        <div class="field">
+          <label for="selectRankMode">Mode Peringkat Provinsi</label>
+          <select id="selectRankMode">
+            <option value="top10">10 Provinsi Harga Termahal</option>
+            <option value="bottom10">10 Provinsi Harga Termurah</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-title">Rata-Rata Harga 2026</span>
+        <div class="kpi-num" id="kpiAvg">Rp 0</div>
+        <span class="kpi-note" id="kpiAvgSub">-</span>
+      </div>
+      <div class="kpi-card kpi-teal">
+        <span class="kpi-title">Harga Termurah (Waktu Nyetok)</span>
+        <div class="kpi-num color-teal" id="kpiMin">Rp 0</div>
+        <span class="kpi-note" id="kpiMinMonth">-</span>
+      </div>
+      <div class="kpi-card kpi-coral">
+        <span class="kpi-title">Harga Puncak (Waspada Modal)</span>
+        <div class="kpi-num color-coral" id="kpiMax">Rp 0</div>
+        <span class="kpi-note" id="kpiMaxMonth">-</span>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <span class="kpi-title">Lonjakan (Termurah → Termahal)</span>
+        <div class="kpi-num color-amber" id="kpiSpread">+0%</div>
+        <span class="kpi-pill" id="kpiRiskBadge">-</span>
+      </div>
+    </section>
+
+    <!-- Signature Feature 1: Kalender Belanja Pintar 12 Bulan -->
+    <section class="card calendar-card">
+      <div class="calendar-head">
+        <div>
+          <h3>🗓️ Kalender Belanja Pintar 2026: <span id="calTitle">Cabai Merah Keriting — Semua Provinsi</span></h3>
+          <p>Panduan cepat tiap bulan: hijau berarti harga relatif murah (cocok untuk menyetok), merah berarti puncak harga mahal.</p>
+        </div>
+        <div class="legend-pills">
+          <span class="leg-item"><i class="dot dot-green"></i> Aman / Nyetok</span>
+          <span class="leg-item"><i class="dot dot-amber"></i> Menengah</span>
+          <span class="leg-item"><i class="dot dot-red"></i> Puncak Mahal</span>
+        </div>
+      </div>
+      <div class="month-strip" id="monthStrip"></div>
+    </section>
+
+    <!-- 3 Visualisasi Utama -->
+    <section class="charts-layout">
+      <div class="card chart-full">
+        <div class="chart-head">
+          <h3>1. Grafik Naik-Turun Harga Bulanan (Januari – Desember 2026)</h3>
+          <p>Arahkan kursor ke titik bulan untuk melihat perbandingan harga wilayah terpilih dengan rata-rata nasional.</p>
+        </div>
+        <div class="chart-box">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chart-head">
+          <h3>2. Peringkat Bahan Dapur Paling Sering Melonjak</h3>
+          <p>Persentase kenaikan dari titik termurah ke termahal sepanjang 2026 di wilayah terpilih.</p>
+        </div>
+        <div class="chart-box">
+          <canvas id="volatilityChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chart-head">
+          <h3>3. Perbandingan Harga Antarprovinsi</h3>
+          <p>Rata-rata harga tahunan bahan terpilih di 10 provinsi termahal vs termurah.</p>
+        </div>
+        <div class="chart-box">
+          <canvas id="provinceChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Feature 2: Simulator Usaha UMKM dengan Preset Skenario -->
+    <section class="card calc-card">
+      <div class="calc-top">
+        <div>
+          <span class="tag-pill tag-teal">Simulasi Praktis</span>
+          <h3>🧮 Kalkulator Modal Belanja UMKM Kuliner</h3>
+          <p>
+            Pilih contoh jenis usaha di bawah atau isi angkanya sendiri untuk melihat seberapa besar tambahan belanja saat harga <strong><span id="simKomName">Cabai Merah Keriting</span></strong> di <strong><span id="simProvName">Semua Provinsi</span></strong> melonjak dari titik termurah ke termahal.
+          </p>
+        </div>
+
+        <div class="preset-grid" aria-label="Contoh skenario usaha UMKM">
+          <button type="button" class="preset-btn active" data-kom="Cabai Merah Keriting" data-qty="45" data-porsi="1800">
+            <span class="preset-emoji">🌶️</span>
+            <div>
+              <strong>Warung Ayam Geprek</strong>
+              <small>45 kg cabai • 1.800 porsi/bln</small>
+            </div>
+          </button>
+          <button type="button" class="preset-btn" data-kom="Bawang Merah" data-qty="35" data-porsi="1500">
+            <span class="preset-emoji">🧅</span>
+            <div>
+              <strong>Nasi Goreng &amp; Pecel Lele</strong>
+              <small>35 kg bawang • 1.500 porsi/bln</small>
+            </div>
+          </button>
+          <button type="button" class="preset-btn" data-kom="Telur Ayam Ras" data-qty="60" data-porsi="2000">
+            <span class="preset-emoji">🥚</span>
+            <div>
+              <strong>Warteg &amp; Katering</strong>
+              <small>60 kg telur • 2.000 porsi/bln</small>
+            </div>
+          </button>
+          <button type="button" class="preset-btn" data-kom="Gula Pasir" data-qty="40" data-porsi="2500">
+            <span class="preset-emoji">🧋</span>
+            <div>
+              <strong>Kedai Kopi &amp; Minuman</strong>
+              <small>40 kg gula • 2.500 cup/bln</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="calc-body">
+        <div class="calc-inputs">
+          <div class="field">
+            <label for="inputKebutuhan">Kebutuhan Bahan per Bulan (kg / liter)</label>
+            <input type="number" id="inputKebutuhan" value="45" min="1" step="1" />
+          </div>
+          <div class="field">
+            <label for="inputPorsi">Target Penjualan per Bulan (porsi / cup)</label>
+            <input type="number" id="inputPorsi" value="1800" min="10" step="50" />
+          </div>
+        </div>
+
+        <div class="calc-outputs">
+          <div class="out-box">
+            <span>Belanja Pas Harga Murah</span>
+            <strong id="simCostMin">Rp 0</strong>
+            <small id="simMinNote">Patokan modal hemat</small>
+          </div>
+          <div class="out-box">
+            <span>Belanja Pas Harga Mahal</span>
+            <strong id="simCostMax" class="color-coral">Rp 0</strong>
+            <small id="simMaxNote">Skenario puncak harga</small>
+          </div>
+          <div class="out-box out-highlight">
+            <span>Selisih Tambahan Modal</span>
+            <strong id="simExtraCost" class="color-amber">+Rp 0</strong>
+            <small id="simPerPorsi">Nambah modal Rp 0 per porsi</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="smart-tip-box" id="smartTipBox">
+        <strong>💬 Strategi Khusus Bahan Ini:</strong> <span id="smartTipText">-</span>
+      </div>
+    </section>
+
+    <!-- Temuan Utama & Rekomendasi -->
+    <section class="bottom-grid">
+      <div class="card">
+        <span class="tag-pill tag-coral">Temuan Utama</span>
+        <h3>3 Insight Penting dari Data Pangan 2026</h3>
+        <ol class="clean-list">
+          <li>
+            <strong>Cabai Merah Keriting Naik Paling Ekstrem (+105,6%):</strong> Secara nasional harganya sempat menyentuh titik terendah di Februari 2026 (Rp 41.050/kg), lalu melonjak lebih dari dua kali lipat pada November 2026 (Rp 84.400/kg). Komoditas ini adalah penyumbang risiko terbesar bagi margin usaha warung makan dan sambal.
+          </li>
+          <li>
+            <strong>Beda Bumbu, Beda Jadwal Mahalnya:</strong> Bawang Merah memuncak di pertengahan tahun (Juni 2026: Rp 50.900/kg) lalu melandai di akhir tahun, sedangkan Cabai Merah Keriting justru memuncak pada Oktober–Desember 2026. Jadwal belanja stok tidak bisa disamakan.
+          </li>
+          <li>
+            <strong>Bahan Pokok Kering Naik Merayap &amp; Selisih Antarwilayah Tinggi:</strong> Beras Medium (+5,0%), Gula Pasir (+8,0%), dan Minyak Goreng (+8,7%) naik konsisten dari Januari ke Desember. Selain itu, harga pangan di Indonesia Timur (Papua &amp; Maluku) rata-rata 54%–70% lebih mahal dibanding sentra produksi di Pulau Jawa.
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <span class="tag-pill tag-teal">Rekomendasi Aksi</span>
+        <h3>3 Strategi Praktis untuk UMKM Kuliner</h3>
+        <ol class="clean-list">
+          <li>
+            <strong>Kunci Stok Bumbu Olahan 1–2 Bulan Sebelum Puncak:</strong> Beli bahan pendamping tahan lama (cabai kering/bubuk, bawang goreng kemasan, atau pasta bumbu beku) saat harga masih landai—misalnya nyetok cabai di Agustus–September sebelum melonjak di Oktober–November.
+          </li>
+          <li>
+            <strong>Gunakan Paket Bundling saat Bahan Utama Mahal:</strong> Ketika harga cabai atau telur naik di atas 30%, hindari langsung menaikkan harga menu utama; tawarkan paket hemat bersama minuman (karena harga gula relatif stabil) atau atur ulang takaran sambal pendamping.
+          </li>
+          <li>
+            <strong>Evaluasi Modal Belanja Setiap 3 Bulan (Kuartalan):</strong> Karena harga beras, minyak goreng, dan gula merangkak naik perlahan sepanjang tahun, pelaku UMKM perlu meninjau ulang HPP minimal tiap kuartal agar keuntungan bersih tidak tergerus tanpa sadar.
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer dengan Identitas Tim & Transparansi Dataset -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>KulinerTrack — AI &amp; Coding Dashboard Challenge 2026</strong>
+        <p id="footerTeamDesc">Dikembangkan oleh <strong>ByteSisters</strong> (Universitas YARSI) • Subtema: Ekonomi dan UMKM.</p>
+      </div>
+      <div class="footer-source">
+        <p>
+          <strong>Sumber Dataset:</strong> Pusat Informasi Harga Pangan Strategis (PIHPS) Nasional – Bank Indonesia (<code>bi.go.id/hargapangan</code>), periode Jan–Des 2026 (2.940 baris data pasar tradisional, diakses 13 Desember 2026). Nilai kosong pada Kepulauan Riau (Nov 2026) dan Kalimantan Barat (Des 2026) dipertahankan sebagai <em>null</em> tanpa manipulasi data.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Edit Identitas Tim (Tersimpan Otomatis di Browser) -->
+  <div class="modal-backdrop" id="teamModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">✨ Sesuaikan Identitas Tim Kalian</h3>
+        <button type="button" class="close-btn" id="btnCloseTeamModal" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="modal-desc">Isi nama tim dan nama anggota kalian di bawah ini—tampilan header &amp; footer web akan langsung berubah otomatis sebelum direkam demo.</p>
+      <div class="modal-form">
+        <div class="field">
+          <label for="inputTeamName">Nama Tim</label>
+          <input type="text" id="inputTeamName" value="ByteSisters" />
+        </div>
+        <div class="field">
+          <label for="inputCampusName">Asal Perguruan Tinggi</label>
+          <input type="text" id="inputCampusName" value="Universitas YARSI" />
+        </div>
+        <div class="field">
+          <label for="inputMembers">Nama Anggota Tim (3 Mahasiswa)</label>
+          <input type="text" id="inputMembers" value="Dwi Sekar Andini &amp; Rekan Tim" />
+        </div>
+        <button type="button" class="primary-btn" id="btnSaveTeam">Simpan ke Tampilan Web</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
